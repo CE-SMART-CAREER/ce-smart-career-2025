@@ -18,7 +18,7 @@ export function SearchCompany({ companies }: Props) {
   const companyList = useMemo(() => {
     return companies
       ?.filter((company: Company) =>
-        company.name.toLowerCase().includes(searchValue.toLowerCase()),
+        company.name?.toLowerCase().includes(searchValue.toLowerCase()),
       )
       .sort((refCompany: Company, company: Company) => {
         return refCompany.name.localeCompare(company.name);

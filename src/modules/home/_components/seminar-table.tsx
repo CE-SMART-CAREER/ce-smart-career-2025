@@ -24,14 +24,11 @@ export function SeminarTable({ seminars }: Props) {
       <table className="w-full table-auto border-collapse animate-fade rounded-lg border-none">
         <thead>
           <tr>
-            <th className="md:pl-15 mx-6 w-1/3 animate-fade border-b-2 border-gray-500 p-2 text-left md:px-10 md:py-6 lg:py-8 lg:pl-20">
+            <th className="md:pl-15 mx-6 w-1/2 animate-fade border-b-2 border-gray-500 p-2 text-left md:px-10 md:py-6 lg:py-8 lg:pl-20">
               เวลา
             </th>
-            <th className="w-1/3 animate-fade border-b-2 border-gray-500 p-2 text-left md:px-10 md:py-6 lg:py-8 lg:pl-20">
-              ห้อง 810
-            </th>
-            <th className="w-1/3 animate-fade border-b-2 border-gray-500 p-2 text-left md:px-10 md:py-6 lg:py-8 lg:pl-20">
-              ห้อง 811
+            <th className="w-1/2 animate-fade border-b-2 border-gray-500 p-2 text-left md:px-10 md:py-6 lg:py-8 lg:pl-20">
+              ห้อง 809
             </th>
           </tr>
         </thead>
@@ -42,11 +39,9 @@ export function SeminarTable({ seminars }: Props) {
 
               return (
                 <tr key={index}>
-                  <td className="md:pl-15 mx-6 w-1/3 animate-fade border-none p-2 md:px-10 md:py-6 lg:py-8 lg:pl-20">
+                  <td className="md:pl-15 mx-6 w-1/2 animate-fade border-none p-2 md:px-10 md:py-6 lg:py-8 lg:pl-20">
                     {`${time}`}
                   </td>
-                
-                
                   {getSeminorCompanyName(seminar)}
                 </tr>
               )
@@ -60,20 +55,19 @@ export function SeminarTable({ seminars }: Props) {
 }
 
 const getSeminorCompanyName = (groupByStartTime: SeminarSlot[]) => {
-  const rooms = [810, 811]
-  return rooms.map((room, index) => {
-    if (room !== groupByStartTime[index]?.room) {
-      return (
-        <td key={`-${index}-`} className="w-1/3 animate-fade border-none p-2 md:px-10 md:py-6 lg:py-8 lg:pl-20">
-            -
-        </td>
-      )
-    }
+  const seminar = groupByStartTime.find(s => s.room === 809)
 
+  if (!seminar) {
     return (
-        <td  key={groupByStartTime[index].company} className="w-1/3 animate-fade border-none p-2 md:px-10 md:py-6 lg:py-8 lg:pl-20">
-            {groupByStartTime[index].company}
-        </td>
+      <td className="w-1/2 animate-fade border-none p-2 md:px-10 md:py-6 lg:py-8 lg:pl-20">
+          -
+      </td>
     )
-})
+  }
+
+  return (
+      <td key={seminar.company} className="w-1/2 animate-fade border-none p-2 md:px-10 md:py-6 lg:py-8 lg:pl-20">
+          {seminar.company}
+      </td>
+  )
 }
